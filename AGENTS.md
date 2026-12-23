@@ -1,6 +1,6 @@
 # Instructions for coding agents: Body Burning Pit
 
-A RimWorld 1.7 mod. Author `diabeeto076`, package ID `hieronymuski.BodyBurningPit`.
+A RimWorld 1.7 mod. Author `diabeeto076`, package ID `diabeeto076.BodyBurningPit`.
 
 ## About this mod
 - Burning pit, viking pyre, burning ceremony and bone cellar.
@@ -24,6 +24,13 @@ RimWorld has no automated tests. Restart the game, use a throwaway save with Dev
 and check `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`
 for errors. Say plainly what was not tested in game.
 
+## When you finish a change
+Always end by telling the user that the change is only local and not on Steam yet, even if they did not ask. Then:
+- give the publish command with the full path, and a short change note to use with `-ChangeNote`
+- say to publish with `scripts/publish.ps1`, not the game's **Update on Steam Workshop** button, which uploads the whole
+  folder, source code included. If the button was used (for example to set tags), `publish.ps1` must be run afterwards.
+- say what still needs testing in game
+
 ## Release
 Only when the user asks to release or publish:
 1. Raise `modVersion` in `About/About.xml`.
@@ -33,8 +40,9 @@ Only when the user asks to release or publish:
 5. The user runs `scripts/publish.ps1` themself, because SteamCMD asks for their Steam sign-in.
    Give them the command and a short change note. Never ask for, store or type a Steam password or Guard code.
 
-The first upload of a mod is done from the game (Mods menu). Steam takes the description from that upload only;
-later changes are made on the Workshop page.
+A mod without `About/PublishedFileId.txt` is uploaded the first time with `scripts/publish.ps1 -New`, which creates a private
+item (or from the game's Mods menu, which also sets the Workshop tags). Commit the new ID file afterwards.
+Steam takes title, description and picture from the first upload only; later changes are made on the Workshop page.
 
 ## Rules
 - Commit or push only when asked. `main` is protected: prefer a branch and a pull request, and let the user merge.
