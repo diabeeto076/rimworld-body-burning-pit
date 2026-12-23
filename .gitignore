@@ -1,0 +1,5 @@
+bin/
+obj/
+*.user
+# caches the game writes itself
+Assets.zip*

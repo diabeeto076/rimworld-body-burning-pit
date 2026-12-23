@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>BBP_BodyBurningPit</defName>
+    <label>body burning pit</label>
+    <description>A stone-lined pit for burning the dead. Holds one human or animal body, which burns away slowly over a wood fire. Once it has a body and wood it needs no one to tend it.\n\nMuch slower than an electric crematorium, but it needs no power.</description>
+    <thingClass>BodyBurningPit.Building_BodyBurningPit</thingClass>
+    <category>Building</category>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/BodyBurningPit/Pit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <rect>(0.1,0.1,1.8,1.8)</rect>
+      </damageData>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2210</uiOrder>
+    <!-- "Stony" is the category stone blocks belong to. -->
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>45</costStuffCount>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <haulToContainerDuration>120</haulToContainerDuration>
+      <!-- What the player is able to allow. -->
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+            <li>CorpsesAnimal</li> <!-- includes insects -->
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <!-- What a new pit allows. Animals and colonists are off so nobody burns dinner or a friend by accident. -->
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+          </categories>
+          <specialFiltersToDisallow>
+            <li>AllowCorpsesColonist</li>
+          </specialFiltersToDisallow>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+      <li>ITab_ContentsCasket</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <!-- 40 per day matches 20 wood per 12 hours. Fuel is only used while a body burns. -->
+        <fuelConsumptionRate>40</fuelConsumptionRate>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>40</initialConfigurableTargetFuelLevel>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="BodyBurningPit.CompProperties_BodyBurner">
+        <minBodySize>0.25</minBodySize>
+        <maxBodySize>3</maxBodySize>
+        <heatPerSecond>21</heatPerSecond>
+        <maxTemperature>28</maxTemperature>
+        <soundBurning>BBP_PitBurning</soundBurning>
+      </li>
+      <li Class="CompProperties_Glower">
+        <compClass>BodyBurningPit.CompGlowerWhileBurning</compClass>
+        <glowRadius>9</glowRadius>
+        <glowColor>(252,187,113,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

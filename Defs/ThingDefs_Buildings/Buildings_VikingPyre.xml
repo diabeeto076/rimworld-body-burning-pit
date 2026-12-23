@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>BBP_VikingPyre</defName>
+    <label>viking pyre</label>
+    <description>A rough ring of stones around a tall stack of logs, for giving the dead a proper send-off. Holds one human or animal body, which burns away slowly on top of the wood. Once it has a body and wood it needs no one to tend it.\n\nWorks like the body burning pit, but new pyres also accept your own colonists.</description>
+    <thingClass>BodyBurningPit.Building_VikingPyre</thingClass>
+    <category>Building</category>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/VikingPyre/Pyre</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(3.49,2.04)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>East</defaultPlacingRot> <!-- placed 2 wide, 3 long -->
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2211</uiOrder>
+    <!-- "Stony" is the category stone blocks belong to. -->
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>45</costStuffCount>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <haulToContainerDuration>120</haulToContainerDuration>
+      <!-- What the player is able to allow. -->
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+            <li>CorpsesAnimal</li> <!-- includes insects -->
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <!-- What a new pyre allows: any human, colonists included. Animals are off. -->
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+      <li>ITab_ContentsCasket</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <!-- 40 per day matches 20 wood per 12 hours. Fuel is only used while a body burns. -->
+        <fuelConsumptionRate>40</fuelConsumptionRate>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>40</initialConfigurableTargetFuelLevel>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="BodyBurningPit.CompProperties_BodyBurner">
+        <minBodySize>0.25</minBodySize>
+        <maxBodySize>3</maxBodySize>
+        <heatPerSecond>21</heatPerSecond>
+        <maxTemperature>28</maxTemperature>
+        <overlayFolder>Things/Building/VikingPyre/</overlayFolder>
+        <overlaySize>4.35</overlaySize>
+        <rotatedOverlays>true</rotatedOverlays>
+        <fireBehind>true</fireBehind>
+        <bodyDropWithoutWood>0.39</bodyDropWithoutWood>
+        <soundBurning>BBP_PitBurning</soundBurning>
+      </li>
+      <li Class="CompProperties_Glower">
+        <compClass>BodyBurningPit.CompGlowerWhileBurning</compClass>
+        <glowRadius>11</glowRadius>
+        <glowColor>(252,187,113,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Body Burning Pit</name>
+  <author>diabeeto076</author>
+  <packageId>hieronymuski.BodyBurningPit</packageId>
+  <modVersion>1.4.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Give your dead a proper end, long before you have power or research. Adds a stone-lined burning pit and a viking pyre, plus a burning ceremony for the colonists you lose.
+
+BURNING CEREMONY
+Right-click a dead colonist and choose "Burning ceremony at pit" or "Burning ceremony on pyre". The selected colonist carries the body over while the others gather around it.
+
+- The ceremony begins when everyone able to come has arrived, or after 3 hours at most.
+- For 1 hour they stand together and share memories of the one they lost.
+- Those present gain "Remembered [name]": +4 mood for 6 days.
+- The body keeps burning after everyone has gone back to their lives.
+- The pit or pyre needs wood first. One ceremony at a time, and a major threat calls it off.
+- Body already in the pit or pyre? Right-click the building instead.
+
+BURNING PIT AND VIKING PYRE
+Build from stone blocks and keep stocked with wood. Colonists haul in one body at a time, human or animal, and it burns away slowly with nobody standing over it.
+
+- Burning pit: a compact 2x2 stone-lined pit.
+- Viking pyre: a raised log stack in a ring of stones, 2x3 and rotatable. New pyres accept your own colonists too.
+- By default 6 hours and 10 wood for an adult human, or 12 hours and 20 wood when burning to a crisp. Larger bodies take longer, smaller ones less.
+- Mod options: set build cost, and wood use and burn time for humans, animals and skeletons.
+- By default bodies are burned down to a skeleton. Carry it to the bone cellar to be rid of it for good.
+- Turn on "Burn to a crisp" in Mod options to burn bodies away completely, as before.
+- With it on, each pit and pyre has a "skeletons only" switch.
+- If the wood runs out the fire pauses, and carries on once refuelled.
+- Right-click any corpse with a colonist selected and choose "Burn at pit" or "Burn on pyre".
+- Choose what gets burned in the storage tab. The pit accepts only strangers by default.
+- Gear is stripped before burning. Turn this off to burn tainted clothes too.
+
+No DLC required.</description>
+</ModMetaData>

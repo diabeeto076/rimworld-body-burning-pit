@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <DutyDef>
+    <defName>BBP_Mourn</defName>
+    <hook>HighPriority</hook>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="BodyBurningPit.JobGiver_Mourn" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- Used only during a ceremony; it is never picked for ordinary small talk. -->
+  <InteractionDef>
+    <defName>BBP_Remember</defName>
+    <label>remembrance</label>
+    <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] shared a memory of the departed with [RECIPIENT_nameDef].</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] spoke about the one they lost.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] an old story about the departed.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <ThoughtDef>
+    <defName>BBP_Remembered</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>remembered {0}</label>
+        <description>We gave them a proper send-off and shared our memories. It helped.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

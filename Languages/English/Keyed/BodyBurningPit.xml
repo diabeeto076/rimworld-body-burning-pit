@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BBP_Empty>No body to burn.</BBP_Empty>
+  <BBP_Burning>Burning: {0} ({1} left)</BBP_Burning>
+  <BBP_WaitingForFuel>Fire is out, needs fuel. Body burned: {0}</BBP_WaitingForFuel>
+  <BBP_StripLabel>strip before burning</BBP_StripLabel>
+  <BBP_StripDesc>If on, clothing, weapons and carried items are dropped beside the pit before the body starts burning.\n\nIf off, everything on the body is destroyed with it. Useful for getting rid of tainted clothes.</BBP_StripDesc>
+  <BBP_BurnAtPit>Burn at pit</BBP_BurnAtPit>
+  <BBP_BurnAtPitNoFuel>Burn at pit (pit needs wood)</BBP_BurnAtPitNoFuel>
+  <BBP_CannotBurnAtPit>Cannot burn at pit: {0}</BBP_CannotBurnAtPit>
+  <BBP_CannotHaul>incapable of hauling</BBP_CannotHaul>
+  <BBP_PitsInUse>all pits are in use</BBP_PitsInUse>
+  <BBP_NoPath>no path, or already reserved</BBP_NoPath>
+  <BBP_BurnOnPyre>Burn on pyre</BBP_BurnOnPyre>
+  <BBP_BurnOnPyreNoFuel>Burn on pyre (pyre needs wood)</BBP_BurnOnPyreNoFuel>
+  <BBP_CannotBurnOnPyre>Cannot burn on pyre: {0}</BBP_CannotBurnOnPyre>
+  <BBP_PyresInUse>all pyres are in use</BBP_PyresInUse>
+  <BBP_Ceremony>Burning ceremony</BBP_Ceremony>
+  <BBP_CeremonyAtPit>Burning ceremony at pit</BBP_CeremonyAtPit>
+  <BBP_CeremonyOnPyre>Burning ceremony on pyre</BBP_CeremonyOnPyre>
+  <BBP_Cannot>Cannot hold {0}: {1}</BBP_Cannot>
+  <BBP_NeedsWood>needs wood</BBP_NeedsWood>
+  <BBP_CeremonyUnderway>a ceremony is already underway</BBP_CeremonyUnderway>
+  <BBP_TooDangerous>too dangerous right now</BBP_TooDangerous>
+  <BBP_CeremonyStarted>Colonists are gathering to say goodbye to {0}.</BBP_CeremonyStarted>
+  <BBP_CeremonyFinished>The burning ceremony for {0} has ended.</BBP_CeremonyFinished>
+  <BBP_CeremonyCalledOff>The burning ceremony for {0} was called off.</BBP_CeremonyCalledOff>
+  <BBP_CeremonyReport>Attending the burning ceremony for {0}.</BBP_CeremonyReport>
+  <BBP_Memory1>"{0} always had our backs."</BBP_Memory1>
+  <BBP_Memory2>"Remember how {0} laughed?"</BBP_Memory2>
+  <BBP_Memory3>"I still owe {0} one."</BBP_Memory3>
+  <BBP_Memory4>"It won't be the same without {0}."</BBP_Memory4>
+  <BBP_Memory5>"{0} never complained. Well, rarely."</BBP_Memory5>
+  <BBP_Memory6>"Rest easy, {0}."</BBP_Memory6>
+  <BBP_SkeletonsLabel>skeletons only</BBP_SkeletonsLabel>
+  <BBP_SkeletonsDesc>If on, colonists only bring skeletons here on their own. The storage tab still decides whose skeletons. A direct right-click order still works for any body.</BBP_SkeletonsDesc>
+  <BBP_SettingsBuild>Build cost (stone blocks)</BBP_SettingsBuild>
+  <BBP_SettingsPitCost>Burning pit: {0}</BBP_SettingsPitCost>
+  <BBP_SettingsPyreCost>Viking pyre: {0}</BBP_SettingsPyreCost>
+  <BBP_SettingsHuman>Human bodies</BBP_SettingsHuman>
+  <BBP_SettingsAnimal>Animal bodies</BBP_SettingsAnimal>
+  <BBP_SettingsSkeleton>Skeletons (human or animal)</BBP_SettingsSkeleton>
+  <BBP_SettingsWood>Wood: {0}</BBP_SettingsWood>
+  <BBP_SettingsHours>Burn time: {0} hours</BBP_SettingsHours>
+  <BBP_SettingsNote>Wood and time are for a body the size of an adult human. Larger bodies use more, smaller ones less.</BBP_SettingsNote>
+  <BBP_SettingsReset>Reset to defaults</BBP_SettingsReset>
+  <BBP_SettingsCrisp>Burn to a crisp</BBP_SettingsCrisp>
+  <BBP_SettingsCrispDesc>On: bodies burn away completely.\n\nOff: a shorter cremation that leaves a skeleton, which colonists can carry to a bone cellar.</BBP_SettingsCrispDesc>
+  <BBP_SettingsCellarCost>Bone cellar: {0}</BBP_SettingsCellarCost>
+</LanguageData>
